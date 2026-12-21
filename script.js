@@ -59,18 +59,30 @@ const EXHIBITS = [
   },
 
   {
-    type: "art", img: "img/doodle.jpg", h: "20vh",
-    artTitle: "Doodle World", medium: "Digital illustration",
+    type: "art", img: "img/lilies.jpg", h: "26vh",
+    artTitle: "Pink Lilies", medium: "Oil pastel on paper",
     kicker: "Project",
-    title: "COOKED",
-    sub: "An AI-Powered Cooking Assistant",
-    wall: [
-      "Developed a full-stack AI cooking assistant using React, Spring Boot and GPT-4o-mini for context-aware recipe recommendations, displayed as scannable recipe cards.",
-      "Session-level conversational memory through context engineering (full chat history), and applied basic few-shot and chain-of-thought prompting for structured, preference-aware suggestions.",
-      "Built allergy, dietary (vegan, vegetarian, non-vegetarian) and budget filters, with secure login and MySQL logging of user queries and AI responses."
+    title: "Khau Galli – Street Food Trails",
+    sub: "Street-food trail app for Mumbai & Thane · Live",
+    sections: [
+      { h: "Inspiration", text: "Mumbai\u2019s best street food lives in word of mouth and saved reels. I wanted one place to plan a food walk: where to go and what to order." },
+      { h: "Features", items: [
+        "Food trails as walking routes in Google Maps",
+        "Dish search with veg, Jain and vegan filters",
+        "Nearby spots sorted by distance",
+        "Food Passport with check-in stamps and badges",
+        "Community spot suggestions and user-made trails"
+      ] },
+      { h: "How I built it", items: [
+        "Free Google Maps links and OpenStreetMap, so it costs nothing to run",
+        "Admin approval and CSV import to grow the map without spam",
+        "Secure logins: hashed passwords, prepared statements, CSRF protection",
+        "Auto-deployed on every push with GitHub Actions"
+      ] }
     ],
-    tags: ["React", "Spring Boot", "GPT-4o-mini", "Prompt engineering", "MySQL"],
-    links: [] // TODO: add { label: "View code", href: "https://github.com/..." }
+    wall: [],
+    tags: ["PHP", "MySQL", "JavaScript", "HTML/CSS", "OpenStreetMap", "GitHub Actions"],
+    links: [{ label: "View site", href: "https://khau-galli.free.nf" }, { label: "View code", href: "https://github.com/gb2246/khau-galli" }]
   },
 
   {
@@ -88,25 +100,18 @@ const EXHIBITS = [
   },
 
   {
-    type: "art", img: "img/lilies.jpg", h: "26vh",
-    artTitle: "Pink Lilies", medium: "Oil pastel on paper",
+    type: "art", img: "img/doodle.jpg", h: "20vh",
+    artTitle: "Doodle World", medium: "Digital illustration",
     kicker: "Project",
-    title: "Khau Galli – Street Food Trails",
-    sub: "PHP, MySQL, JavaScript, HTML/CSS · Live",
+    title: "COOKED",
+    sub: "An AI-Powered Cooking Assistant",
     wall: [
-      "Designed and built a full-stack street-food web app: curated walking trails, dish search with pure-veg/Jain/vegan filters, a budget planner, a distance-sorted \u201cNearby\u201d finder and a gamified Food Passport of check-ins, stamps and badges.",
-      "Added community features (spot suggestions read from Google Maps links with an admin approval queue, user-made trails, multi-city support, CSV bulk import) and hardened security (prepared statements, CSRF tokens, session hardening, role checks); deployed with GitHub Actions auto-deploy to free PHP hosting."
+      "Developed a full-stack AI cooking assistant using React, Spring Boot and GPT-4o-mini for context-aware recipe recommendations, displayed as scannable recipe cards.",
+      "Session-level conversational memory through context engineering (full chat history), and applied basic few-shot and chain-of-thought prompting for structured, preference-aware suggestions.",
+      "Built allergy, dietary (vegan, vegetarian, non-vegetarian) and budget filters, with secure login and MySQL logging of user queries and AI responses."
     ],
-    points: [
-      "Curated food trails open as a single walking route in Google Maps; each spot has must-try dishes, timings with \u201copen now\u201d, seasonal specials, star reviews with photos and directions.",
-      "Find a dish across every menu with pure-veg, Jain and vegan filters; budget planner; \u201cNearby\u201d sorts spots by Haversine distance from your location or a chosen area.",
-      "Food Passport: check in at spots to collect inked stamps, ranks and badges.",
-      "Community: users suggest spots by pasting a Google Maps link (location parsed from the URL), admins approve or decline; users build and share their own trails; trails span multiple cities; admins bulk-import spots from CSV.",
-      "Security: hashed passwords, prepared statements, CSRF tokens on every state-changing form, session regeneration and secure cookies, role re-checks, private config kept out of Git.",
-      "Deployment: every push to GitHub is uploaded by a GitHub Actions FTP workflow to free PHP + MySQL hosting with HTTPS."
-    ],
-    tags: ["PHP", "MySQL", "JavaScript", "GitHub Actions"],
-    links: [{ label: "Live site", href: "https://khau-galli.free.nf" }, { label: "View code", href: "https://github.com/gb2246/khau-galli" }]
+    tags: ["React", "Spring Boot", "GPT-4o-mini", "Prompt engineering", "MySQL"],
+    links: [] // TODO: add { label: "View code", href: "https://github.com/..." }
   },
 
   { type: "summary" },
@@ -210,19 +215,20 @@ EXHIBITS.forEach((ex, i) => {
             <div class="medium">${ex.medium}</div>
           </div>
         </div>
-        <div class="panel">
+        <div class="panel${ex.sections ? " has-secs" : ""}">
           <p class="kicker">${ex.kicker}</p>
           <h2>${ex.title}</h2>
           <p class="sub">${ex.sub}</p>
-          <ul>${ex.wall.map(w => `<li>${w}</li>`).join("")}</ul>
-          <p class="tags">${ex.tags.join("  ·  ")}</p>
+          ${ex.sections ? ex.sections.map(sec => `<div class="sec"><h3>${sec.h}</h3>${sec.items ? `<ul>${sec.items.map(t => `<li>${t}</li>`).join("")}</ul>` : `<p>${sec.text}</p>`}</div>`).join("")
+            : `<ul>${ex.wall.map(w => `<li>${w}</li>`).join("")}</ul>`}
+          ${ex.sections ? `<div class="sec"><h3>Tech stack</h3></div>` : ""}<p class="tags">${ex.tags.join("  ·  ")}</p>
           <div class="acts">
-            <button type="button" class="more">Read more</button>
+            ${ex.sections ? "" : `<button type="button" class="more">Read more</button>`}
             ${(ex.links || []).map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
           </div>
         </div>
       </div>`;
-    el.querySelector(".more").addEventListener("click", () => openModal(i));
+    el.querySelector(".more")?.addEventListener("click", () => openModal(i));
     const f = el.querySelector(".frame-btn");
     f.addEventListener("click", () => { if (!dragMoved) openModal(i); });
     f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(i); } });
@@ -236,7 +242,7 @@ EXHIBITS.forEach((ex, i) => {
         <p class="body">Experience with LLM applications, agentic workflows, recommendation systems and LLM evaluation, plus projects in full-stack development and data science.</p>
         <div class="facts">
           <div><h4>Experience</h4><p>AI Intern, Nosh Robotics</p></div>
-          <div><h4>Projects</h4><p>COOKED · Lifestyle &amp; Health Analytics · Khau Galli</p></div>
+          <div><h4>Projects</h4><p>Khau Galli · Lifestyle &amp; Health Analytics · COOKED</p></div>
           <div><h4>Beyond tech</h4><p>District bronze medallist, Karate · Certified in Elementary &amp; Intermediate Drawing · Homi Bhabha, Math Olympiad &amp; State Scholarship exams</p></div>
         </div>
       </div>`;
@@ -443,7 +449,7 @@ function openModal(i) {
   document.getElementById("m-kicker").textContent = ex.kicker;
   document.getElementById("m-title").textContent = ex.title;
   document.getElementById("m-sub").textContent = ex.sub;
-  document.getElementById("m-points").innerHTML = (ex.points || ex.wall).map(p => `<li>${p}</li>`).join("");
+  document.getElementById("m-points").innerHTML = (ex.points || (ex.sections ? ex.sections.flatMap(x => x.items || [x.text]) : ex.wall)).map(p => `<li>${p}</li>`).join("");
   document.getElementById("m-tags").textContent = ex.tags.join("  ·  ");
   document.getElementById("m-links").innerHTML = (ex.links || [])
     .map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join("");
