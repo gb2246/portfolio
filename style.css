@@ -89,6 +89,18 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   padding-bottom: 3px; border-bottom: 1px solid rgba(243,233,218,.7);
 }
 
+/* ---- Panel with headed sections (Khau Galli) ---- */
+.panel.has-secs { width: min(540px, 46vw); }
+.panel.has-secs h2 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
+.panel.has-secs .sub { margin-bottom: 10px; }
+.panel .sec { border-top: 1px solid rgba(243,233,218,.25); padding-top: 9px; margin-top: 9px; }
+.panel .sec h3 { font-size: 10px; letter-spacing: .26em; text-transform: uppercase; font-weight: 600; opacity: .75; margin-bottom: 5px; }
+.panel .sec p { font-size: 13px; line-height: 1.5; }
+.panel .sec ul { border-top: 0; }
+.panel .sec li { font-size: 12.5px; line-height: 1.4; padding: 2px 0 2px 14px; border-bottom: 0; position: relative; }
+.panel .sec li::before { content: "·"; position: absolute; left: 2px; opacity: .8; }
+.panel.has-secs .tags { margin-top: 2px; }
+
 /* ---- Gilded frame ---- */
 .gilt {
   position: relative; display: inline-block; padding: 26px;
@@ -284,6 +296,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 
 /* ================= Mobile ================= */
 @media (max-width: 760px) {
+  .panel.has-secs { width: 88vw; }
   :root { --wall-h: 74vh; }
   .hud { padding: 16px 18px; flex-direction: column; align-items: flex-start; gap: 8px; }
   .hud-links { gap: 14px; }
