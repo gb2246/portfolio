@@ -91,14 +91,22 @@ const EXHIBITS = [
     type: "art", img: "img/lilies.jpg", h: "26vh",
     artTitle: "Pink Lilies", medium: "Oil pastel on paper",
     kicker: "Project",
-    title: "Bite by Bite – Mumbai Food Trail Explorer",
-    sub: "PHP, MySQL, JavaScript, HTML/CSS",
+    title: "Khau Galli – Street Food Trails",
+    sub: "PHP, MySQL, JavaScript, HTML/CSS · Live",
     wall: [
-      "Built a full-stack food trail web app with search, star ratings, reviews, favourites and a gamified “Food Passport” of check-ins and badges.",
-      "Added a Haversine-based geolocation “Nearby” finder, budget planner and dish-level search over a relational MySQL database; implemented secure sign-up/login (hashed passwords, sessions, prepared statements against SQL injection), a role-based admin panel and cookie-consent management."
+      "Designed and built a full-stack street-food web app: curated walking trails, dish search with pure-veg/Jain/vegan filters, a budget planner, a distance-sorted \u201cNearby\u201d finder and a gamified Food Passport of check-ins, stamps and badges.",
+      "Added community features (spot suggestions read from Google Maps links with an admin approval queue, user-made trails, multi-city support, CSV bulk import) and hardened security (prepared statements, CSRF tokens, session hardening, role checks); deployed with GitHub Actions auto-deploy to free PHP hosting."
     ],
-    tags: ["PHP", "MySQL", "JavaScript", "HTML / CSS"],
-    links: [{ label: "View code", href: "https://github.com/gb2246/BITE-BY-BITE-MUMBAI" }]
+    points: [
+      "Curated food trails open as a single walking route in Google Maps; each spot has must-try dishes, timings with \u201copen now\u201d, seasonal specials, star reviews with photos and directions.",
+      "Find a dish across every menu with pure-veg, Jain and vegan filters; budget planner; \u201cNearby\u201d sorts spots by Haversine distance from your location or a chosen area.",
+      "Food Passport: check in at spots to collect inked stamps, ranks and badges.",
+      "Community: users suggest spots by pasting a Google Maps link (location parsed from the URL), admins approve or decline; users build and share their own trails; trails span multiple cities; admins bulk-import spots from CSV.",
+      "Security: hashed passwords, prepared statements, CSRF tokens on every state-changing form, session regeneration and secure cookies, role re-checks, private config kept out of Git.",
+      "Deployment: every push to GitHub is uploaded by a GitHub Actions FTP workflow to free PHP + MySQL hosting with HTTPS."
+    ],
+    tags: ["PHP", "MySQL", "JavaScript", "GitHub Actions"],
+    links: [{ label: "Live site", href: "https://khau-galli.free.nf" }, { label: "View code", href: "https://github.com/gb2246/khau-galli" }]
   },
 
   { type: "summary" },
@@ -228,7 +236,7 @@ EXHIBITS.forEach((ex, i) => {
         <p class="body">Experience with LLM applications, agentic workflows, recommendation systems and LLM evaluation, plus projects in full-stack development and data science.</p>
         <div class="facts">
           <div><h4>Experience</h4><p>AI Intern, Nosh Robotics</p></div>
-          <div><h4>Projects</h4><p>COOKED · Lifestyle &amp; Health Analytics · Bite by Bite</p></div>
+          <div><h4>Projects</h4><p>COOKED · Lifestyle &amp; Health Analytics · Khau Galli</p></div>
           <div><h4>Beyond tech</h4><p>District bronze medallist, Karate · Certified in Elementary &amp; Intermediate Drawing · Homi Bhabha, Math Olympiad &amp; State Scholarship exams</p></div>
         </div>
       </div>`;
