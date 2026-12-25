@@ -71,6 +71,7 @@ const EXHIBITS = [
         "Food trails as walking routes in Google Maps",
         "Dish search with veg, Jain and vegan filters",
         "Nearby spots sorted by distance",
+        "Budget planner, open-now spots, reviews with photos",
         "Food Passport with check-in stamps and badges",
         "Community spot suggestions and user-made trails"
       ] },
@@ -102,7 +103,9 @@ const EXHIBITS = [
       { h: "Data science & analytics", items: [
         "Spam and bot removal, personal info hidden, Hinglish handled",
         "RoBERTa vs VADER: 71% on hand labels",
+        "Model card: accuracy by language, confusion matrix",
         "Bootstrap confidence intervals for verdicts",
+        "Sponsored videos flagged and down-weighted",
         "BERTopic, Girvan\u2013Newman, PageRank, Holt forecast"
       ] },
       { h: "How I built it", items: [
