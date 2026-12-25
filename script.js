@@ -5,6 +5,7 @@
 
 const ARTIST = "Gayatri Bedekar";
 const isTouch = matchMedia("(hover: none)").matches;
+const SMALL = matchMedia("(max-width: 760px)").matches;  // phones: project sections fold up so they fit on the wall
 const EMAIL = "gayatribedekar22@gmail.com";      // main (personal)
 const EMAIL_2 = "gayatri.bedekar@somaiya.edu";  // college
 
@@ -86,17 +87,34 @@ const EXHIBITS = [
   },
 
   {
-    type: "art", img: "img/snowglobe.jpg", h: "22vh",
-    artTitle: "Snow Globe", medium: "Digital painting",
+    type: "art", img: "img/winter-cottage.jpg", h: "26vh",
+    artTitle: "Winter Cottage", medium: "Digital art, Procreate",
     kicker: "Project",
-    title: "Lifestyle & Health Analytics",
-    sub: "Python, scikit-learn, SHAP, Streamlit",
-    wall: [
-      "Merged and cleaned 10 CDC NHANES datasets (5,856 adults); quantified associations of sleep, activity and diet with 8 health markers using FDR-corrected correlations and age/sex-adjusted regression.",
-      "Trained SHAP-explained gradient-boosting models, built K-Means lifestyle personas and benchmarked results against a 100-person primary survey; built an interactive Streamlit dashboard simulating how lifestyle changes affect predicted BP, BMI, HbA1c and depression scores."
+    title: "Unfiltered \u2013 Is It Worth the Hype?",
+    sub: "NLP app that reads YouTube comments on beauty products \u00b7 Live",
+    sections: [
+      { h: "Inspiration", text: "Sponsored videos make every viral product look perfect. The honest reviews hide in the comments, often in Hinglish." },
+      { h: "Features", items: [
+        "Verdicts from 42K+ comments, plus live checks",
+        "Loves, complaints and cheaper dupes",
+        "Buy-or-skip quiz, shop links, compare bag"
+      ] },
+      { h: "Data science & analytics", items: [
+        "Spam and bot removal, personal info hidden, Hinglish handled",
+        "RoBERTa vs VADER: 71% on hand labels",
+        "Bootstrap confidence intervals for verdicts",
+        "BERTopic, Girvan\u2013Newman, PageRank, Holt forecast"
+      ] },
+      { h: "How I built it", items: [
+        "Nightly GitHub Actions; Vercel site",
+        "Hugging Face GPU live checks with fallback",
+        "Cold-start fix: wake-up, retry, keep-warm",
+        "Hinglish abuse filter; non-beauty searches blocked"
+      ] }
     ],
-    tags: ["Python", "scikit-learn", "SHAP", "Streamlit"],
-    links: [{ label: "View code", href: "https://github.com/amishi71/lifestyle-health" }]
+    wall: [],
+    tags: ["Python", "PyTorch", "Hugging Face", "RoBERTa", "BERTopic", "NetworkX", "scikit-learn", "pandas", "SciPy", "GitHub Actions", "Vercel", "JavaScript"],
+    links: [{ label: "View site", href: "https://unfiltered-site.vercel.app" }, { label: "View code", href: "https://github.com/gb2246/unfiltered" }]
   },
 
   {
@@ -122,7 +140,7 @@ const EXHIBITS = [
 const TOOLS = [
   { name: "Languages", items: "Python, Java, C, SQL, JavaScript, PHP" },
   { name: "AI & LLMs", items: "LangGraph, OpenRouter, GPT-4o-mini, prompt engineering (few-shot, chain-of-thought), KV caching, Phoenix, LLM-as-a-Judge" },
-  { name: "Machine learning & data", items: "scikit-learn, pandas, statsmodels, SHAP, K-Means, Streamlit" },
+  { name: "Machine learning & data", items: "PyTorch, Hugging Face Transformers, BERTopic, NetworkX, scikit-learn, pandas, NLP, sentiment analysis, topic modelling, time-series forecasting" },
   { name: "Web & databases", items: "React, Spring Boot, Django, PHP, MySQL, HTML/CSS" },
   { name: "Core concepts", items: "Data Structures, OOP, DBMS, Operating Systems, Computer Networks, Analysis of Algorithms, Theory of Automata, Soft Computing, Probability & Statistics" }
 ];
@@ -198,7 +216,7 @@ EXHIBITS.forEach((ex, i) => {
         <p class="eyebrow">Portfolio · Code &amp; Canvas</p>
         <h1>${ARTIST}</h1>
         <p class="sub">Computer Engineering Undergraduate · AI/ML</p>
-        <p class="body">Third-year Computer Engineering student at K. J. Somaiya School of Engineering, Mumbai (2024–28, GPA 9.17). My work spans LLM applications, agentic workflows, recommendation systems, data science and full-stack development. Each section of this gallery is hung with one of my own paintings.</p>
+        <p class="body">Third-year Computer Engineering student at K. J. Somaiya School of Engineering, Mumbai (2024–28, GPA 9.17). My work spans LLM applications, agentic workflows, recommendation systems, NLP and data science, and full-stack development. Each section of this gallery is hung with one of my own paintings.</p>
         <p class="begin" id="beginText">Move your cursor to the right to begin</p>
       </div>`;
   } else if (ex.type === "art") {
@@ -219,9 +237,9 @@ EXHIBITS.forEach((ex, i) => {
           <p class="kicker">${ex.kicker}</p>
           <h2>${ex.title}</h2>
           <p class="sub">${ex.sub}</p>
-          ${ex.sections ? ex.sections.map(sec => `<div class="sec"><h3>${sec.h}</h3>${sec.items ? `<ul>${sec.items.map(t => `<li>${t}</li>`).join("")}</ul>` : `<p>${sec.text}</p>`}</div>`).join("")
+          ${ex.sections ? ex.sections.map((sec, k) => `<details class="sec"${SMALL ? ` name="secs-${i}"` : ""}${k === 0 || !SMALL ? " open" : ""}><summary><h3>${sec.h}</h3></summary>${sec.items ? `<ul>${sec.items.map(t => `<li>${t}</li>`).join("")}</ul>` : `<p>${sec.text}</p>`}</details>`).join("")
             : `<ul>${ex.wall.map(w => `<li>${w}</li>`).join("")}</ul>`}
-          ${ex.sections ? `<div class="sec"><h3>Tech stack</h3></div>` : ""}<p class="tags">${ex.tags.join("  ·  ")}</p>
+          ${ex.sections ? `<div class="sec stack"><h3>Tech stack</h3></div>` : ""}<p class="tags">${ex.tags.join("  ·  ")}</p>
           <div class="acts">
             ${ex.sections ? "" : `<button type="button" class="more">Read more</button>`}
             ${(ex.links || []).map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
@@ -229,6 +247,12 @@ EXHIBITS.forEach((ex, i) => {
         </div>
       </div>`;
     el.querySelector(".more")?.addEventListener("click", () => openModal(i));
+    // phones: one section open at a time, so the exhibit always fits above the floor
+    if (SMALL) el.querySelectorAll("details.sec").forEach(d => d.addEventListener("toggle", () => {
+      if (d.open) el.querySelectorAll("details.sec").forEach(o => { if (o !== d) o.open = false; });
+    }));
+    // scrolling inside a section shouldn't make the visitor walk
+    if (SMALL) el.querySelectorAll(".sec ul, .sec p").forEach(n => ["pointerdown", "touchstart"].forEach(t => n.addEventListener(t, e => e.stopPropagation(), { passive: true })));
     const f = el.querySelector(".frame-btn");
     f.addEventListener("click", () => { if (!dragMoved) openModal(i); });
     f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(i); } });
@@ -239,10 +263,10 @@ EXHIBITS.forEach((ex, i) => {
         <p class="eyebrow">Summary</p>
         <h2>About Me</h2>
         <p class="lead">Third-year Computer Engineering student (GPA 9.17), interested in AI/ML and LLM applications.</p>
-        <p class="body">Experience with LLM applications, agentic workflows, recommendation systems and LLM evaluation, plus projects in full-stack development and data science.</p>
+        <p class="body">Experience with LLM applications, agentic workflows, recommendation systems and LLM evaluation, plus projects in NLP, data science and full-stack development.</p>
         <div class="facts">
           <div><h4>Experience</h4><p>AI Intern, Nosh Robotics</p></div>
-          <div><h4>Projects</h4><p>Khau Galli · Lifestyle &amp; Health Analytics · COOKED</p></div>
+          <div><h4>Projects</h4><p>Khau Galli · Unfiltered · COOKED</p></div>
           <div><h4>Beyond tech</h4><p>District bronze medallist, Karate · Certified in Elementary &amp; Intermediate Drawing · Homi Bhabha, Math Olympiad &amp; State Scholarship exams</p></div>
         </div>
       </div>`;
