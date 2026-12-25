@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gayatri Bedekar · Code &amp; Canvas</title>
-  <meta name="description" content="Code & Canvas — the portfolio of Gayatri Bedekar, Computer Engineering undergraduate working on AI/ML and LLM applications, shown as a gallery of her own paintings.">
+  <meta name="description" content="Code & Canvas — the portfolio of Gayatri Bedekar, Computer Engineering undergraduate building AI, data science and full-stack projects, shown as a gallery of her own paintings.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,13 +17,14 @@
       <div class="wall"></div>
       <div class="baseboard"></div>
       <div class="floor"></div>
+      <div class="night-veil"></div>
       <div id="exhibits"></div>
     </div>
 
     <!-- Puppy: stays centred, the gallery moves past it -->
     <div class="puppy" id="puppy" aria-hidden="true">
       <div class="dogflip">
-        <svg viewBox="0 0 124 110" width="112" height="100">
+        <svg viewBox="0 0 124 110" width="146" height="130">
           <ellipse class="shadow" cx="58" cy="104" rx="36" ry="5"/>
           <g class="tail"><path d="M22 58 C10 50 8 40 13 33" /></g>
           <g class="leg leg-back-1"><path d="M28 78 L26 100 L35 100 L37 80" /></g>
@@ -34,7 +35,10 @@
           <g class="head">
             <path class="body" d="M62 34 C62 18 74 10 88 12 C100 14 106 22 106 30 L114 34 C119 36 119 44 112 46 L100 48 C94 54 84 56 76 54 C66 52 62 44 62 34 Z"/>
             <path class="ear" d="M72 18 C60 18 57 38 62 47 C67 55 77 48 76 36 C75 28 74 22 72 18 Z"/>
-            <circle class="eye" cx="92" cy="28" r="2.8"/>
+            <ellipse class="blush" cx="98" cy="41" rx="5.5" ry="3.4"/>
+            <ellipse class="eye" cx="91" cy="28" rx="4.4" ry="5.2"/>
+            <circle class="shine" cx="89.4" cy="25.8" r="1.7"/>
+            <circle class="shine" cx="92.6" cy="30.4" r="0.8"/>
             <ellipse class="nose" cx="114" cy="39" rx="4" ry="3.2"/>
             <path class="mouth" d="M106 47 Q101 50 96 48"/>
           </g>
@@ -46,6 +50,7 @@
   <header class="hud">
     <a class="logo" href="#" id="toStart">Gayatri Bedekar</a>
     <nav class="hud-links">
+      <button type="button" class="lights" id="lights" aria-pressed="false" title="Dim the gallery lights">Lights off</button>
       <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a href="https://github.com/gb2246" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/gayatri-bedekar" target="_blank" rel="noopener">LinkedIn</a>

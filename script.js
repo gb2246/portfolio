@@ -19,15 +19,14 @@ const EXHIBITS = [
     title: "B.Tech Computer Engineering",
     sub: "2024–28",
     wall: [
-      "Current GPA: 9.17 / 10",
-      "Relevant Coursework: Theory of Automata, Python, Software Engineering, Computer Networks, Soft Computing, Full-stack Django, Computer Organization and Architecture, DBMS, Data Science, Data Structures in C, OOP in Java, Analysis of Algorithms, Operating Systems, Probability and Statistics"
+      "Current GPA 9.17 / 10",
+      "Coursework in Theory of Automata, Python, Software Engineering, Computer Networks, Soft Computing, Full-stack Django, Computer Organization and Architecture, DBMS, Data Science, Data Structures in C, OOP in Java, Analysis of Algorithms, Operating Systems, Probability and Statistics"
     ],
     points: [
-      "Current GPA: 9.17 / 10",
-      "Relevant Coursework: Theory of Automata, Python, Software Engineering, Computer Networks, Soft Computing, Full-stack Django, Computer Organization and Architecture, DBMS, Data Science, Data Structures in C, OOP in Java, Analysis of Algorithms, Operating Systems, Probability and Statistics",
-      "When I'm not coding, I paint. The works hung beside each section of this portfolio are mine."
+      "Current GPA 9.17 / 10",
+      "Coursework in Theory of Automata, Python, Software Engineering, Computer Networks, Soft Computing, Full-stack Django, Computer Organization and Architecture, DBMS, Data Science, Data Structures in C, OOP in Java, Analysis of Algorithms, Operating Systems, Probability and Statistics"
     ],
-    tags: ["GPA 9.17 / 10", "Computer Engineering", "2024–28"],
+    tags: [],
     links: [{ label: "Resume", href: "resume.pdf" }]
   },
 
@@ -35,26 +34,20 @@ const EXHIBITS = [
     type: "art", img: "img/california.jpg", h: "26vh",
     artTitle: "California, Mapped", medium: "Coloured pencil and ink on paper",
     kicker: "Work Experience",
-    title: "AI Intern at Nosh Robotics",
-    sub: "Summer internship, extended to 6 months (remote). Areas I worked on:",
-    wall: [
-      "LLM Application Development: LangGraph, OpenRouter",
-      "Agentic Workflows: Tool calling, Workflow Orchestration",
-      "Recommendation Systems: Hybrid Filtering, Bayesian Scoring",
-      "LLM Optimisation: KV Caching, Cache and Token Usage Analysis",
-      "LLM Evaluation: Phoenix, LLM-as-a-Judge",
-      "Prompt Engineering and Data Analysis"
+    title: "AI Intern, Nosh Robotics",
+    sub: "May\u2013Oct 2026 \u00b7 Remote \u00b7 Summer internship, extended to 6 months",
+    sections: [
+      { h: "What I worked on", items: [
+        "LLM apps with LangGraph and OpenRouter",
+        "Agentic workflows with tool calling and orchestration",
+        "Recommendation systems with hybrid filtering and Bayesian scoring",
+        "LLM optimisation with KV caching and token-usage analysis",
+        "LLM evaluation with Phoenix and LLM-as-a-Judge",
+        "Prompt engineering and data analysis"
+      ] },
+      { h: "Key takeaway", text: "Building AI apps goes beyond calling an API. It means designing workflows, tuning how the model is used, and understanding what happens underneath." }
     ],
-    points: [
-      "What began as a summer internship turned into a longer learning journey: I had the opportunity to extend my experience and continue working on AI-related projects beyond the initial internship period.",
-      "LLM Application Development: LangGraph, OpenRouter",
-      "Agentic Workflows: Tool calling, Workflow Orchestration",
-      "Recommendation Systems: Hybrid Filtering, Bayesian Scoring",
-      "LLM Optimisation: KV Caching, Cache and Token Usage Analysis",
-      "LLM Evaluation: Phoenix, LLM-as-a-Judge",
-      "Prompt Engineering and Data Analysis",
-      "Key takeaway: building AI applications goes beyond integrating an API. It involves designing workflows, optimising model interactions and understanding how intelligent systems work under the hood."
-    ],
+    wall: [],
     tags: ["LangGraph", "OpenRouter", "Tool calling", "Phoenix", "LLM-as-a-Judge"],
     links: []
   },
@@ -66,24 +59,24 @@ const EXHIBITS = [
     title: "Khau Galli – Street Food Trails",
     sub: "Street-food trail app for Mumbai & Thane · Live",
     sections: [
-      { h: "Inspiration", text: "Mumbai\u2019s best street food lives in word of mouth and saved reels. I wanted one place to plan a food walk: where to go and what to order." },
+      { h: "Inspiration", text: "Mumbai\u2019s best street food spreads by word of mouth and saved reels. I wanted one place to plan a food walk, from where to go to what to order." },
       { h: "Features", items: [
-        "Food trails as walking routes in Google Maps",
+        "20+ walking trails across 70 spots, opened in Google Maps",
         "Dish search with veg, Jain and vegan filters",
         "Nearby spots sorted by distance",
         "Budget planner, open-now spots, reviews with photos",
-        "Food Passport with check-in stamps and badges",
+        "Gamified Food Passport with check-in stamps and badges",
         "Community spot suggestions and user-made trails"
       ] },
       { h: "How I built it", items: [
-        "Free Google Maps links and OpenStreetMap, so it costs nothing to run",
-        "Admin approval and CSV import to grow the map without spam",
-        "Secure logins: hashed passwords, prepared statements, CSRF protection",
-        "Auto-deployed on every push with GitHub Actions"
+        "Pins read from pasted Google Maps links, shown on free OpenStreetMap maps",
+        "Admin approval and CSV import keep the map growing without spam",
+        "Safe logins with scrambled passwords and protection against fake forms",
+        "Goes live on every push with GitHub Actions, live bugs fixed in production"
       ] }
     ],
     wall: [],
-    tags: ["PHP", "MySQL", "JavaScript", "HTML/CSS", "OpenStreetMap", "GitHub Actions"],
+    tags: ["PHP", "MySQL", "JavaScript", "HTML/CSS", "OpenStreetMap", "Google Maps", "GitHub Actions"],
     links: [{ label: "View site", href: "https://khau-galli.free.nf" }, { label: "View code", href: "https://github.com/gb2246/khau-galli" }]
   },
 
@@ -94,25 +87,26 @@ const EXHIBITS = [
     title: "Unfiltered \u2013 Is It Worth the Hype?",
     sub: "NLP app that reads YouTube comments on beauty products \u00b7 Live",
     sections: [
-      { h: "Inspiration", text: "Sponsored videos make every viral product look perfect. The honest reviews hide in the comments, often in Hinglish." },
+      { h: "Inspiration", text: "Every viral beauty product looks perfect in ads. I wanted to know what real buyers say in the comments, Hinglish ones included." },
       { h: "Features", items: [
         "Verdicts from 42K+ comments, plus live checks",
         "Loves, complaints and cheaper dupes",
         "Buy-or-skip quiz, shop links, compare bag"
       ] },
       { h: "Data science & analytics", items: [
-        "Spam and bot removal, personal info hidden, Hinglish handled",
-        "RoBERTa vs VADER: 71% on hand labels",
-        "Model card: accuracy by language, confusion matrix",
-        "Bootstrap confidence intervals for verdicts",
-        "Sponsored videos flagged and down-weighted",
-        "BERTopic, Girvan\u2013Newman, PageRank, Holt forecast"
+        "Text cleaning and preprocessing with Unicode and emoji handling",
+        "Spam and bot removal, personal info masked, Hinglish detected",
+        "RoBERTa beat XLM-R, DistilBERT and VADER (71% on 149 hand labels)",
+        "Model card with accuracy by language",
+        "Confidence intervals behind every verdict",
+        "Sponsored videos flagged and counted less",
+        "BERTopic topics, Girvan\u2013Newman groups, Holt forecasts"
       ] },
       { h: "How I built it", items: [
-        "Nightly GitHub Actions; Vercel site",
-        "Hugging Face GPU live checks with fallback",
-        "Cold-start fix: wake-up, retry, keep-warm",
-        "Hinglish abuse filter; non-beauty searches blocked"
+        "Nightly GitHub Actions pipeline, site on Vercel",
+        "Live checks on a Hugging Face GPU, with a backup",
+        "Cold starts fixed with wake-up, retry, keep-warm",
+        "Abuse filter, and non-beauty searches blocked"
       ] }
     ],
     wall: [],
@@ -124,15 +118,26 @@ const EXHIBITS = [
     type: "art", img: "img/doodle.jpg", h: "20vh",
     artTitle: "Doodle World", medium: "Digital illustration",
     kicker: "Project",
-    title: "COOKED",
-    sub: "An AI-Powered Cooking Assistant",
-    wall: [
-      "Developed a full-stack AI cooking assistant using React, Spring Boot and GPT-4o-mini for context-aware recipe recommendations, displayed as scannable recipe cards.",
-      "Session-level conversational memory through context engineering (full chat history), and applied basic few-shot and chain-of-thought prompting for structured, preference-aware suggestions.",
-      "Built allergy, dietary (vegan, vegetarian, non-vegetarian) and budget filters, with secure login and MySQL logging of user queries and AI responses."
+    title: "COOKED \u2013 AI Cooking Assistant",
+    sub: "Chat that turns cravings into recipe cards \u00b7 Live",
+    sections: [
+      { h: "Inspiration", text: "Deciding what to cook is harder than cooking. I wanted a chat that knows your diet, budget and allergies, and hands you a recipe you can follow." },
+      { h: "Features", items: [
+        "Ideas by mood, from sweet and savoury to quick and healthy",
+        "Veg, vegan, budget and allergy filters",
+        "Recipe cards with ingredients, steps and time",
+        "Accounts with chat memory"
+      ] },
+      { h: "How I built it", items: [
+        "React on Vercel and Spring Boot on Render with Docker",
+        "GPT-4o-mini via OpenRouter, chained prompts to JSON recipes",
+        "Rule checks block off-diet and allergen requests",
+        "Passwords stored scrambled, MySQL on TiDB, rate limits, keys kept secret"
+      ] }
     ],
-    tags: ["React", "Spring Boot", "GPT-4o-mini", "Prompt engineering", "MySQL"],
-    links: [] // TODO: add { label: "View code", href: "https://github.com/..." }
+    wall: [],
+    tags: ["React", "Spring Boot", "Java", "GPT-4o-mini", "OpenRouter", "Prompt engineering", "MySQL", "Docker", "Vercel", "Render"],
+    links: [{ label: "View site", href: "https://cooked-snowy.vercel.app" }, { label: "View code", href: "https://github.com/gb2246/cooked" }]
   },
 
   { type: "summary" },
@@ -142,10 +147,11 @@ const EXHIBITS = [
 
 const TOOLS = [
   { name: "Languages", items: "Python, Java, C, SQL, JavaScript, PHP" },
-  { name: "AI & LLMs", items: "LangGraph, OpenRouter, GPT-4o-mini, prompt engineering (few-shot, chain-of-thought), KV caching, Phoenix, LLM-as-a-Judge" },
-  { name: "Machine learning & data", items: "PyTorch, Hugging Face Transformers, BERTopic, NetworkX, scikit-learn, pandas, NLP, sentiment analysis, topic modelling, time-series forecasting" },
-  { name: "Web & databases", items: "React, Spring Boot, Django, PHP, MySQL, HTML/CSS" },
-  { name: "Core concepts", items: "Data Structures, OOP, DBMS, Operating Systems, Computer Networks, Analysis of Algorithms, Theory of Automata, Soft Computing, Probability & Statistics" }
+  { name: "AI / ML", items: "Machine learning, Deep learning, NLP, Transformers, Sentiment analysis, Topic modelling, Forecasting, Recommender systems" },
+  { name: "LLMs & agents", items: "LangGraph, OpenRouter, GPT-4o-mini, Prompt engineering, Tool calling, Workflow orchestration, KV caching, Phoenix, LLM-as-a-Judge" },
+  { name: "Data & libraries", items: "PyTorch, Hugging Face, RoBERTa, BERTopic, NetworkX, scikit-learn, pandas, SciPy, Data analysis" },
+  { name: "Web & databases", items: "React, Spring Boot, Django, PHP, REST APIs, MySQL, HTML/CSS" },
+  { name: "Deployment", items: "Docker, GitHub Actions, Vercel, Render, Hugging Face Spaces, TiDB Cloud" }
 ];
 
 /* ---------------- Floor furniture (SVG) ---------------- */
@@ -175,32 +181,49 @@ const SVG_BENCH = `
 </svg>`;
 
 function svgPlant(seed = 1) {
-  // fiddle-leaf fig in a white ceramic planter
-  const leaves = [];
-  const rnd = (i) => { const x = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453; return x - Math.floor(x); };
-  const stems = [[70, 190, 62, 40], [70, 190, 86, 62], [70, 190, 48, 78]];
-  let k = 0;
-  stems.forEach(([x0, y0, x1, y1]) => {
-    for (let t = 0.25; t <= 1.0001; t += 0.15) {
-      const x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
-      const side = (k % 2 ? 1 : -1);
-      const ang = side * (35 + rnd(k) * 35) - 10;
-      const s = 0.75 + rnd(k + 9) * 0.45;
-      const fill = ["#3E6B3A", "#4F7F45", "#355E33", "#5A8C4E"][k % 4];
-      leaves.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(0)}) scale(${s.toFixed(2)})">
-        <path d="M0 0 C 10 -6 16 -22 12 -38 C 8 -48 -8 -48 -12 -38 C -16 -22 -10 -6 0 0 Z" fill="${fill}"/>
-        <path d="M0 0 L 0 -40" stroke="rgba(220,240,200,.35)" stroke-width="1"/></g>`);
-      k++;
-    }
-  });
+  // monstera in a rounded cream planter
+  const id = "m" + seed;
+  const flip = seed % 2 ? 1 : -1;               // mirror every other plant so they don't look copied
+  const leaves = [
+    // [baseX, baseY, angle, scale, squash (turned away = narrower), colour]
+    [62, 96, -24, 0.95, 0.55, "#244A2A"],        // back leaves, darker
+    [100, 88, 26, 0.95, 0.6, "#244A2A"],
+    [36, 128, -60, 1.0, 0.8, "#2F5D34"],
+    [124, 118, 56, 1.0, 0.72, "#356739"],
+    [80, 74, 4, 1.1, 0.92, "#2E5A32"],
+    [50, 168, -88, 0.8, 0.5, "#3C7240"],
+    [112, 164, 92, 0.78, 0.55, "#2F5D34"],
+    [90, 134, 14, 0.55, 0.85, "#79A852"]         // young, lighter leaf
+  ];
+  const stems = leaves.map(([x, y]) =>
+    `<path d="M80 204 Q ${((80 + x) / 2 + (x < 80 ? 8 : -8)).toFixed(0)} ${((204 + y) / 2 - 6).toFixed(0)} ${x} ${y}" stroke="#5E8A45" stroke-width="2.8" fill="none" stroke-linecap="round"/>`).join("");
+  const leafEls = leaves.map(([x, y, a, sc, sq, c]) =>
+    `<use href="#leaf-${id}" fill="${c}" transform="translate(${x} ${y}) rotate(${a}) scale(${(sc * sq).toFixed(2)} ${sc})"/>`).join("");
+  const slits = [[-7, -12, -46, -6], [-7, -24, -46, -24], [-6, -36, -42, -44], [-5, -48, -30, -64], [7, -14, 46, -9], [7, -27, 46, -28], [6, -40, 42, -48]]
+    .map(([x1, y1, x2, y2]) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#000" stroke-width="4.2" stroke-linecap="round"/>`).join("");
   return `
-<svg width="140" height="270" viewBox="0 0 140 270">
-  <defs><linearGradient id="pot${seed}" x1="0" x2="1"><stop offset="0" stop-color="#CFCAC2"/><stop offset=".4" stop-color="#F4F1EC"/><stop offset="1" stop-color="#B9B3AA"/></linearGradient></defs>
-  <ellipse cx="70" cy="266" rx="46" ry="4" fill="rgba(60,30,10,.28)"/>
-  ${stems.map(([x0, y0, x1, y1]) => `<path d="M${x0} ${y0} Q ${(x0 + x1) / 2 + 6} ${(y0 + y1) / 2} ${x1} ${y1}" stroke="#5A4630" stroke-width="3" fill="none"/>`).join("")}
-  ${leaves.join("")}
-  <path d="M34 196 L106 196 L100 264 L40 264 Z" fill="url(#pot${seed})"/>
-  <rect x="31" y="190" width="78" height="9" rx="2" fill="#E9E5DF"/>
+<svg width="220" height="310" viewBox="-30 -20 220 310" aria-hidden="true">
+  <defs>
+    <mask id="cut-${id}" maskUnits="userSpaceOnUse" x="-60" y="-90" width="120" height="110">
+      <rect x="-60" y="-90" width="120" height="110" fill="#fff"/>${slits}
+    </mask>
+    <symbol id="leaf-${id}" overflow="visible">
+      <g mask="url(#cut-${id})">
+        <path d="M0 -6 C -4 2 -28 6 -36 -12 C -44 -32 -30 -58 -6 -70 L 0 -78 L 6 -70 C 30 -58 44 -32 36 -12 C 28 6 4 2 0 -6 Z"/>
+      </g>
+      <path d="M0 -6 C 1 -26 0 -50 -1 -72" stroke="rgba(235,245,220,.45)" stroke-width="1.4" fill="none"/>
+    </symbol>
+    <linearGradient id="pot-${id}" x1="0" x2="1">
+      <stop offset="0" stop-color="#D8D1C4"/><stop offset=".45" stop-color="#F7F4EE"/><stop offset="1" stop-color="#CBC3B5"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="80" cy="285" rx="42" ry="4.5" fill="rgba(60,30,10,.28)"/>
+  <g transform="translate(160 0) scale(${flip === 1 ? "-1 1" : "1 1"}) translate(${flip === 1 ? 0 : -160} 0)">
+    ${stems}${leafEls}
+  </g>
+  <path d="M42 200 H118 C120 236 116 262 106 276 C100 284 60 284 54 276 C44 262 40 236 42 200 Z" fill="url(#pot-${id})"/>
+  <ellipse cx="80" cy="201" rx="38" ry="5" fill="#3A2C22"/>
+  <path d="M42 200 C 42 205 118 205 118 200" stroke="#EDE8DF" stroke-width="2" fill="none"/>
 </svg>`;
 }
 
@@ -218,8 +241,8 @@ EXHIBITS.forEach((ex, i) => {
       <div class="walltext">
         <p class="eyebrow">Portfolio · Code &amp; Canvas</p>
         <h1>${ARTIST}</h1>
-        <p class="sub">Computer Engineering Undergraduate · AI/ML</p>
-        <p class="body">Third-year Computer Engineering student at K. J. Somaiya School of Engineering, Mumbai (2024–28, GPA 9.17). My work spans LLM applications, agentic workflows, recommendation systems, NLP and data science, and full-stack development. Each section of this gallery is hung with one of my own paintings.</p>
+        <p class="sub">AI · Data Science · Full-Stack</p>
+        <p class="body">Third-year Computer Engineering student at K. J. Somaiya School of Engineering, Mumbai (2024–28, GPA 9.17). Each section of this gallery is hung with one of my own paintings.</p>
         <p class="begin" id="beginText">Move your cursor to the right to begin</p>
       </div>`;
   } else if (ex.type === "art") {
@@ -227,24 +250,24 @@ EXHIBITS.forEach((ex, i) => {
     el.innerHTML = `
       <div class="row">
         <div class="piece">
+          <div class="spot" aria-hidden="true"><span class="lamp"></span><span class="beam"></span></div>
           <div class="gilt frame-btn" tabindex="0" role="button" aria-label="View ${ex.title} in detail">
-            <img src="${ex.img}" alt="${ex.artTitle}, ${ex.medium.toLowerCase()}, by ${ARTIST}" loading="${i < 3 ? "eager" : "lazy"}" draggable="false">
+            <img src="${ex.img}" alt="${ex.artTitle}, painting by ${ARTIST}" loading="${i < 3 ? "eager" : "lazy"}" draggable="false">
           </div>
           <div class="label">
             <div class="artist">${ARTIST}</div>
             <div class="title">${ex.artTitle}</div>
-            <div class="medium">${ex.medium}</div>
           </div>
         </div>
-        <div class="panel${ex.sections ? " has-secs" : ""}">
+        <div class="panel${ex.sections ? " has-secs" : ""}${ex.sections && ex.sections.length > 2 ? " wide" : ""}">
           <p class="kicker">${ex.kicker}</p>
           <h2>${ex.title}</h2>
           <p class="sub">${ex.sub}</p>
-          ${ex.sections ? ex.sections.map((sec, k) => `<details class="sec"${SMALL ? ` name="secs-${i}"` : ""}${k === 0 || !SMALL ? " open" : ""}><summary><h3>${sec.h}</h3></summary>${sec.items ? `<ul>${sec.items.map(t => `<li>${t}</li>`).join("")}</ul>` : `<p>${sec.text}</p>`}</details>`).join("")
+          ${ex.sections ? `<div class="secs">` + ex.sections.map((sec, k) => `<details class="sec"${SMALL ? ` name="secs-${i}"` : ""}${k === 0 || !SMALL ? " open" : ""}><summary><h3>${sec.h}</h3></summary>${sec.items ? `<ul>${sec.items.map(t => `<li>${t}</li>`).join("")}</ul>` : `<p>${sec.text}</p>`}</details>`).join("") + `</div>`
             : `<ul>${ex.wall.map(w => `<li>${w}</li>`).join("")}</ul>`}
-          ${ex.sections ? `<div class="sec stack"><h3>Tech stack</h3></div>` : ""}<p class="tags">${ex.tags.join("  ·  ")}</p>
+          ${ex.sections ? `<div class="sec stack"><h3>Tech stack</h3></div>` : ""}${ex.tags.length ? `<p class="tags">${ex.tags.join("  ·  ")}</p>` : ""}
           <div class="acts">
-            ${ex.sections ? "" : `<button type="button" class="more">Read more</button>`}
+            ${!ex.sections && (ex.points || []).some(p => !ex.wall.includes(p)) ? `<button type="button" class="more">Read more</button>` : ""}
             ${(ex.links || []).map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
           </div>
         </div>
@@ -265,12 +288,12 @@ EXHIBITS.forEach((ex, i) => {
       <div class="walltext summary">
         <p class="eyebrow">Summary</p>
         <h2>About Me</h2>
-        <p class="lead">Third-year Computer Engineering student (GPA 9.17), interested in AI/ML and LLM applications.</p>
-        <p class="body">Experience with LLM applications, agentic workflows, recommendation systems and LLM evaluation, plus projects in NLP, data science and full-stack development.</p>
+        <p class="lead">Third-year Computer Engineering student working on AI, data science and full-stack projects.</p>
+        <p class="body">At Nosh Robotics I worked on LLM apps, agentic workflows, recommenders and LLM evaluation. On my own I\'ve built three live apps with Python, PyTorch, React, Spring Boot and PHP.</p>
         <div class="facts">
           <div><h4>Experience</h4><p>AI Intern, Nosh Robotics</p></div>
           <div><h4>Projects</h4><p>Khau Galli · Unfiltered · COOKED</p></div>
-          <div><h4>Beyond tech</h4><p>District bronze medallist, Karate · Certified in Elementary &amp; Intermediate Drawing · Homi Bhabha, Math Olympiad &amp; State Scholarship exams</p></div>
+          <div><h4>Beyond tech</h4><p>First-Year Representative, ISTE, coordinating PRAKALPA'25 · District bronze medallist, Karate · Certified in Elementary &amp; Intermediate Drawing · Homi Bhabha, Math Olympiad &amp; State Scholarship exams</p></div>
         </div>
       </div>`;
   } else if (ex.type === "tools") {
@@ -278,17 +301,16 @@ EXHIBITS.forEach((ex, i) => {
       <div class="walltext">
         <p class="eyebrow">Materials &amp; Methods</p>
         <h2>The Tools Behind the Work</h2>
-        <div class="cols">${TOOLS.map(t => `<div><h4>${t.name}</h4><p>${t.items}</p></div>`).join("")}</div>
-        <p class="note"><b>Volunteering:</b> First-Year Representative, ISTE. Coordinated logistics and registrations for PRAKALPA'25, a national-level project and paper competition.</p>
+        <div class="tool-rows">${TOOLS.map(t => `<div class="tool-row"><h4>${t.name}</h4><p>${t.items}</p></div>`).join("")}</div>
       </div>`;
   } else if (ex.type === "exit") {
     el.innerHTML = `
       <div class="exit-wrap">
         <div class="doorway" aria-hidden="true"></div>
         <div class="walltext">
-          <p class="eyebrow">Thank you for visiting</p>
+          <p class="eyebrow">Thank you for visiting &lt;3</p>
           <h2>Let's work together</h2>
-          <p class="body" style="margin-top:0">I'm open to internships in AI/ML, LLM applications and software engineering.</p>
+          <p class="body" style="margin-top:0">I'm open to internships in AI/ML, data science and software engineering.</p>
           <p class="email-show"><a href="mailto:${EMAIL}">${EMAIL}</a><br><a class="email-2" href="mailto:${EMAIL_2}">${EMAIL_2}</a></p>
           <div class="links-row">
             <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -314,10 +336,11 @@ function addProp(html, at, depth, extra = "") {
   props.push({ p, at });
 }
 EXHIBITS.forEach((ex, i) => { if (ex.type === "art") addProp("", i, "4vh", "stanchion"); });
-addProp(SVG_BENCH, 3.5, "5.5vh", "bench");
-addProp(svgPlant(1), 0.62, "1vh", "plant");
-addProp(svgPlant(2), 6.5, "1vh", "plant");
-addProp(svgPlant(3), 7.55, "1vh", "plant");
+addProp(SVG_BENCH, 2.5, "5.5vh", "bench");
+addProp(SVG_BENCH, 5.5, "5.5vh", "bench");
+addProp(svgPlant(1), 0.38, "1vh", "plant");
+addProp(svgPlant(2), 6.42, "1vh", "plant");
+addProp(svgPlant(3), 7.58, "1vh", "plant");
 
 /* ---------------- Layout ---------------- */
 const puppy = document.getElementById("puppy");
@@ -327,7 +350,7 @@ let centers = [], maxX = 0, gap = 820;
 
 function layout() {
   const vw = window.innerWidth;
-  gap = vw < 760 ? Math.max(vw * 1.02, 380) : Math.max(1180, vw * 0.86);
+  gap = vw < 760 ? Math.max(vw * 1.02, 380) : Math.max(1400, vw * 1.04);
   centers = EXHIBITS.map((_, i) => vw / 2 + i * gap);
   els.forEach((el, i) => { el.style.left = centers[i] + "px"; });
   const stW = Math.min(vw < 760 ? vw * 0.8 : 900, 980);
@@ -340,6 +363,66 @@ function layout() {
   maxX = worldW - vw;
   x = clamp(x, 0, maxX);
 }
+
+/* Shrink any text panel that would run under the top menu or onto the floor (short laptop screens) */
+function fitPanels() {
+  if (window.innerWidth < 761) return;
+  const hud = document.querySelector(".hud");
+  const top = (hud ? hud.getBoundingClientRect().bottom : 70) + 10;
+  const bottom = (document.querySelector(".floor")?.getBoundingClientRect().top ?? window.innerHeight) - 10;
+  document.querySelectorAll(".exhibit .panel, .exhibit .walltext").forEach(el => {
+    el.style.transform = "";
+    const r = el.getBoundingClientRect();
+    const mid = r.top + r.height / 2;
+    const room = 2 * Math.min(mid - top, bottom - mid);
+    const scale = Math.max(0.66, Math.min(1, room / r.height));
+    if (scale < 1) { el.style.transformOrigin = "left center"; el.style.transform = `scale(${scale.toFixed(3)})`; }
+  });
+}
+window.addEventListener("resize", () => requestAnimationFrame(fitPanels));
+if (document.fonts?.ready) document.fonts.ready.then(fitPanels);
+window.addEventListener("load", fitPanels);
+
+/* ---------------- Night mode: dim the room, keep the paintings lit ---------------- */
+const lightsBtn = document.getElementById("lights");
+function setNight(on) {
+  document.body.classList.toggle("night", on);
+  lightsBtn.textContent = on ? "Lights on" : "Lights off";
+  lightsBtn.setAttribute("aria-pressed", String(on));
+  try { localStorage.setItem("gallery-night", on ? "1" : "0"); } catch (e) { /* storage blocked: fine */ }
+}
+try { if (localStorage.getItem("gallery-night") === "1") setNight(true); } catch (e) { /* ignore */ }
+lightsBtn.addEventListener("click", () => setNight(!document.body.classList.contains("night")));
+
+/* ---------------- Little interactions ---------------- */
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion && matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll(".exhibit .gilt").forEach(f => {
+    f.addEventListener("pointermove", e => {
+      const r = f.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      f.style.transform = `perspective(900px) rotateY(${(px * 8).toFixed(2)}deg) rotateX(${(-py * 8).toFixed(2)}deg)`;
+      f.style.setProperty("--gx", `${((px + 0.5) * 100).toFixed(0)}%`);
+      f.style.setProperty("--gy", `${((py + 0.5) * 100).toFixed(0)}%`);
+    });
+    f.addEventListener("pointerleave", () => { f.style.transform = ""; });
+  });
+}
+const woofs = ["woof!", "hi :)", "arf!", "<3", "hire her!"];
+let woofN = 0;
+puppy.addEventListener("click", () => {
+  const b = document.createElement("span");
+  b.className = "woof"; b.textContent = woofs[woofN++ % woofs.length];
+  puppy.appendChild(b);
+  for (let k = 0; k < 3; k++) {
+    const h = document.createElement("span");
+    h.className = "heart"; h.textContent = "\u2665";
+    h.style.left = (40 + k * 22) + "%"; h.style.animationDelay = (k * 0.12) + "s";
+    puppy.appendChild(h);
+  }
+  puppy.classList.add("happy");
+  setTimeout(() => { puppy.querySelectorAll(".woof, .heart").forEach(n => n.remove()); puppy.classList.remove("happy"); }, 1400);
+});
 
 /* ---------------- Movement ---------------- */
 let x = 0, vx = 0, intent = 0, goal = null, wheelVel = 0;
@@ -481,7 +564,7 @@ function openModal(i) {
   document.getElementById("m-links").innerHTML = (ex.links || [])
     .map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join("");
   document.getElementById("m-label").innerHTML =
-    `<b>${ARTIST}</b><br><i>${ex.artTitle}</i><br><span class="medium">${ex.medium}</span>`;
+    `<b>${ARTIST}</b><br><i>${ex.artTitle}</i>`;
   modal.hidden = false;
   document.getElementById("close").focus();
 }
