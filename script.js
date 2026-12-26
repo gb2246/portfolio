@@ -408,7 +408,7 @@ if (!reduceMotion && matchMedia("(hover: hover)").matches) {
     f.addEventListener("pointerleave", () => { f.style.transform = ""; });
   });
 }
-const woofs = ["woof!", "hi :)", "arf!", "<3", "hire her!"];
+const woofs = ["woof!", "hire her!"];
 let woofN = 0;
 puppy.addEventListener("click", () => {
   const b = document.createElement("span");
