@@ -600,3 +600,40 @@ document.addEventListener("click", e => {
 window.addEventListener("resize", layout);
 layout();
 requestAnimationFrame(tick);
+
+/* ==== extras: pet sign, puppy spots + collar, furniture on phones ==== */
+(() => {
+  // "pet the dog" sign on the first wall
+  const sign = document.createElement("button");
+  sign.type = "button";
+  sign.className = "pet-sign";
+  sign.innerHTML = `<span>${isTouch ? "Tap" : "Click"} the dog to pet!</span><svg viewBox="0 0 46 40" aria-hidden="true"><path d="M3 5 C20 1 36 10 38 33"/><path d="M30.5 26.5 L38.3 34.5 L43.5 25"/></svg>`;
+  document.getElementById("beginText").insertAdjacentElement("afterend", sign);
+  sign.addEventListener("click", () => puppy.dispatchEvent(new MouseEvent("click")));
+
+  // petting shouldn't make the gallery walk away
+  [sign, puppy].forEach(el => {
+    el.addEventListener("pointerdown", e => e.stopPropagation());
+    el.addEventListener("pointermove", e => { if (e.pointerType === "mouse") { e.stopPropagation(); pointer.active = false; } });
+  });
+
+  // small brown spots and a blue collar with a heart tag
+  const svg = puppy.querySelector("svg"), head = svg && svg.querySelector(".head");
+  const body = svg && [...svg.querySelectorAll(".body")].find(n => !n.closest(".head"));
+  if (head && body) {
+    const NS = "http://www.w3.org/2000/svg";
+    const spots = document.createElementNS(NS, "g");
+    spots.setAttribute("fill", "#8A4B20");
+    spots.innerHTML = `<ellipse cx="33" cy="54" rx="4.6" ry="3.6" transform="rotate(-15 33 54)"/><circle cx="43" cy="60.5" r="2.5"/><ellipse cx="28" cy="65" rx="2.6" ry="3.2"/><circle cx="51" cy="52.5" r="2.2"/><circle cx="38" cy="70" r="2"/>`;
+    body.after(spots);
+    const collar = document.createElementNS(NS, "g");
+    collar.innerHTML = `<path d="M57.5 49.5 C63 60.5 75 66 88 62.5 L87 52 C77 54 68 50 63 43 Z" style="fill:#2F86E5;stroke:#1d1a24;stroke-width:2.8"/><path d="M77 78 C70.5 73.5 71 68.5 74.3 68.5 C76 68.5 77 70 77 71 C77 70 78 68.5 79.7 68.5 C83 68.5 83.5 73.5 77 78 Z" style="fill:#F2789A;stroke:#1d1a24;stroke-width:1.8"/><path d="M77 65.5 V69.5" style="stroke-width:1.8"/>`;
+    head.before(collar);
+  }
+
+  // phones: stand the plants between two walls so they never cover text
+  if (SMALL) props.forEach(o => { if (o.p.classList.contains("plant")) { o.at = Math.floor(o.at) + 0.5; o.p.style.setProperty("--depth", "7vh"); } });
+  layout();
+  requestAnimationFrame(fitPanels);
+})();
+/* ==== end extras ==== */
